@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:22+0000\n"
+"POT-Creation-Date: 2026-12-15 02:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,8 +64,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, php-format
-msgid "%1$d payment (%2$s) recorded in this period is on a deposit dated outside this period, so Deposit Date leaves it off every statement. Widen the report dates to include the deposit, or apply the report dates to Payment Date to include it."
-msgid_plural "%1$d payments (%2$s) recorded in this period are on deposits dated outside this period, so Deposit Date leaves them off every statement. Widen the report dates to include the deposits, or apply the report dates to Payment Date to include them."
+msgid "%1$d payment (%2$s) recorded in this period is on a deposit dated outside this period, so Deposit Date leaves it off every statement."
+msgid_plural "%1$d payments (%2$s) recorded in this period are on deposits dated outside this period, so Deposit Date leaves them off every statement."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -3778,6 +3778,9 @@ msgstr ""
 msgid "Choose a photo or take a selfie"
 msgstr ""
 
+msgid "Choose a place from the list."
+msgstr ""
+
 msgid "Choose a property..."
 msgstr ""
 
@@ -4087,9 +4090,6 @@ msgid "Church events of a type"
 msgstr ""
 
 msgid "Church events of a type are added on the church calendar. Check the schedule's event type, title and dates."
-msgstr ""
-
-msgid "Church fiscal year"
 msgstr ""
 
 msgid "Church information saved successfully"
@@ -4682,6 +4682,9 @@ msgstr ""
 msgid "Contact the church office to make a pledge."
 msgstr ""
 
+msgid "Contact the leader for more info"
+msgstr ""
+
 msgid "Content Security Policy"
 msgstr ""
 
@@ -5115,6 +5118,9 @@ msgid "Current database"
 msgstr ""
 
 msgid "Current person"
+msgstr ""
+
+msgid "Current place"
 msgstr ""
 
 msgid "Custom"
@@ -12827,6 +12833,9 @@ msgstr ""
 msgid "No locales configured"
 msgstr ""
 
+msgid "No location"
+msgstr ""
+
 msgid "No log files found."
 msgstr ""
 
@@ -16515,6 +16524,12 @@ msgstr ""
 msgid "Romanian - Romania"
 msgstr ""
 
+msgid "Room"
+msgstr ""
+
+msgid "Room must be 100 characters or fewer."
+msgstr ""
+
 msgid "Root Path"
 msgstr ""
 
@@ -18336,9 +18351,6 @@ msgid "Statement Wording"
 msgstr ""
 
 msgid "Statement Year"
-msgstr ""
-
-msgid "Statement year"
 msgstr ""
 
 msgid "Statements follow your church fiscal year, which does not start on January 1. Donors file taxes on the calendar year: set Statement year to Calendar year on Statement Settings."
@@ -22805,6 +22817,11 @@ msgstr ""
 msgid "Why not"
 msgstr ""
 
+msgid "Widen the report dates to include the deposit, or apply the report dates to Payment Date to include it."
+msgid_plural "Widen the report dates to include the deposits, or apply the report dates to Payment Date to include them."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Winner"
 msgstr ""
 
@@ -23495,6 +23512,9 @@ msgid "deposit(s) with no payments"
 msgstr ""
 
 msgid "downloadUrl, sha256, and pluginId are all required for unverified installs."
+msgstr ""
+
+msgid "e.g. Fellowship Hall"
 msgstr ""
 
 msgid "e.g. Sunday Service"
