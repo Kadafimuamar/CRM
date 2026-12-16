@@ -110,9 +110,12 @@ sql -e "DROP DATABASE IF EXISTS \`$scratch\`; CREATE DATABASE \`$scratch\`"
 sql "$scratch" < "$backup/database.sql" || untouched 'The database backup does not load.'
 schema=$(sql -N -B -e "SELECT ver_version FROM \`$scratch\`.version_ver ORDER BY ver_ID DESC LIMIT 1" 2>/dev/null) || schema=
 [ -n "$schema" ] || untouched 'The database backup has no ChurchCRM version: it is not a ChurchCRM database.'
-image=$(in_web php -r '$c = json_decode((string) file_get_contents("/var/www/html/composer.json"), true); echo $c["version"] ?? "";')
+# Read the image compose.yaml will start. The running container can still be the
+# previous release after the image line is edited, and `up -d` below would then
+# migrate the restored database.
+image=$(docker compose run --rm --no-deps -T --entrypoint php web -r '$c = json_decode((string) file_get_contents("/var/www/html/composer.json"), true); echo $c["version"] ?? "";')
 if [ "$schema" != "$image" ]; then
-    untouched "The backup is ChurchCRM $schema and the web image is ChurchCRM $image. Set the web image in compose.yaml to churchcrm/crm:$schema-php8-apache, run docker compose up -d, and run this again. Upgrade after the restore, from a backup you have tested."
+    untouched "The backup is ChurchCRM $schema and the web image is ChurchCRM $image. Set the web image in compose.yaml to churchcrm/crm:$schema-php8-apache and run this again. Upgrade after the restore, from a backup you have tested."
 fi
 
 safety=backups/pre-restore-$(date +%Y%m%d-%H%M%S)

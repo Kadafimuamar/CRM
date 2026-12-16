@@ -31,7 +31,7 @@ if (args[1] === 'ps') {
     process.exit(env.FAKE_MOUNTED === '1' ? 0 : 1);
 } else if (joined.includes('czf')) {
     process.stdout.write(fs.readFileSync(env.FAKE_TARBALL));
-} else if (joined.includes(' php -r ')) {
+} else if (joined.includes(' php -r ') || (/--entrypoint php /.test(joined) && joined.includes(' -r '))) {
     process.stdout.write(env.FAKE_IMAGE);
 }
 `;
@@ -159,9 +159,14 @@ test('a backup from another version is refused so the restore never re-migrates 
     const { run, backup } = fixture(t, { FAKE_SCHEMA: '7.8.0', FAKE_IMAGE: '7.9.0' });
     const result = run('restore.sh', backup());
     assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /web image is ChurchCRM 7\.9\.0/);
     assert.match(result.stderr, /churchcrm\/crm:7\.8\.0-php8-apache/);
     assert.equal(replacedLive(result.calls), false);
     assert.equal(index(result.calls, /mariadb-dump/), -1);
+    // Web is running in this fixture. The gate must still read the Compose image,
+    // which is what `up -d` starts, rather than the already-running container.
+    assert.ok(result.calls.some((call) => /^compose run --rm --no-deps -T --entrypoint php web /.test(call.args)));
+    assert.equal(result.calls.some((call) => /compose exec \S* web php /.test(call.args)), false);
 });
 
 test('receipts in the backup need the data volume before anything is replaced', { skip }, (t) => {
